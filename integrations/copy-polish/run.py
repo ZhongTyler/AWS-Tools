@@ -283,6 +283,14 @@ def resolve_report_editor(request, expected_document):
     raise Failed("document_source_changed_or_scope_mismatched")
 
 
+def validate_report_response_policy(request, receipt):
+    """A policy declaration describes this candidate, never its prepare export."""
+    version = resolve_report_editor(request, receipt.get("document"))[1]
+    if "report_response_policy" in receipt and receipt["report_response_policy"] != version:
+        raise Failed("report_response_policy_identity_mismatch")
+    return version
+
+
 def verify_report_payload(workflow, request, payload, *, expected_document=None):
     """Verify the saved export exactly; this is not evidence of transport capture."""
     if not isinstance(payload, dict):
@@ -1070,10 +1078,10 @@ def candidate_receipt(workflow, request, transport, mode, *, diagnostic_output=N
         visible_text = response_visible_text(response)
         report_slots = {str(index): item for index, item in enumerate(items, 1)} if prepared is not None else None
         allow_noops = (prepared is not None and document["format"] == report.FORMAT
-                       and (editor_version or report.EDITOR_VERSION) == "1.2.0")
+                       and (editor_version or report.EDITOR_VERSION) in report.EXACT_NOOP_EDITORS)
         returned = response_items(visible_text, report_slots=report_slots, allow_noop_edits=allow_noops)
         if allow_noops:
-            receipt["report_response_policy"] = "1.2.0"
+            receipt["report_response_policy"] = editor_version or report.EDITOR_VERSION
         protected_keys = ("text", "reason") if prepared is not None else ("text",)
         if key and any(isinstance(row, dict) and any(
             isinstance(row.get(field), str) and key in row[field] for field in protected_keys
@@ -1254,6 +1262,8 @@ def adoption_check(workflow, current, receipt, reviews):
                          and current["document"].get("format") == report.FORMAT)
     profile, context, items, document, prepared = prepare_edit_request(
         current, workflow, expected_document=expected if historical_report else None)
+    if historical_report:
+        validate_report_response_policy(current, receipt)
     runs = prepared[0] if prepared is not None else {}
     knowledge_mode = document is not None and document["format"] == knowledge.FORMAT
     if not isinstance(receipt, dict) or (

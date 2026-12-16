@@ -33,8 +33,8 @@ def classify(api, workflow, request, original, diagnostic, *, literal_inventory=
     profile, context, items, document, prepared = api.prepare_edit_request(request, workflow, expected_document=original['document'])
     need(prepared is not None and document['format'] == api.report.FORMAT, 'report_reassessment_only')
     slots = {str(i):item for i,item in enumerate(items,1)}
-    version = api.resolve_report_editor(request, document)[1]
-    returned = api.response_items(diagnostic['visible_text'], report_slots=slots, allow_noop_edits=version=='1.2.0')
+    version = api.validate_report_response_policy(request, original)
+    returned = api.response_items(diagnostic['visible_text'], report_slots=slots, allow_noop_edits=version in api.report.EXACT_NOOP_EDITORS)
     receipt = {key:deepcopy(value) for key,value in original.items() if key not in {'items','status','report_review_key','reassessment'}}
     rows = [{'id':item['id'], 'source_key':api.source_identity(context,item,None)} for item in items]
     return api.finish_candidate(workflow,profile,context,items,document,prepared,False,None,receipt,rows,returned,literal_inventory=literal_inventory)

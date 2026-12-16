@@ -1,5 +1,7 @@
 # Workspace Tools
 
+[2.4.0 · 文案编辑的目录检查与恢复](docs/release-2.4.0.md)
+
 
 [English](README.en.md)
 

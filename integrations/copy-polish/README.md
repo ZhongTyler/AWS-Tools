@@ -2,6 +2,12 @@
 
 从已有文字生成候选，再对照源身份、数字、引号、代码和完整覆盖检查实际采用。支持网页字段、研究报告与知识正文等通用数据结构；不依赖作者的站点、Research、Knowledge、AWS或meta仓。调用ID是数据用途，输入和采用权归接收方宿主。
 
+报告默认使用 1.5.0。目录分组标题与正文使用同一套编号，每个可编辑编号必须在修改或保留清单中出现一次。漏项、重复或多出编号会拒收整份响应。已有完整回执可按[历史身份](HISTORY.md)离线复核，缺失内容不能靠推断补齐。在本目录运行以下命令，无需账号或服务。
+
+```text
+python -B -m unittest test_toc_coverage test_reader_understanding test_history test_response_policy test_source_retention
+```
+
 Python3.10+，仅标准库。包安装不提供在线模型服务或账号，不读任何默认私人key，不启动服务。离线候选、身份核对与审核无需provider配置。先准备包外Tools home，再经toolbox的相应workflow调用，或直接运行本目录入口。
 
 ```text

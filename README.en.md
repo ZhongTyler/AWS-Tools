@@ -1,5 +1,7 @@
 # Tools
 
+[2.4.0 · Release and recovery](docs/release-2.4.0.md)
+
 [简体中文](README.md)
 
 Configure optional source, processing and local-model tools.

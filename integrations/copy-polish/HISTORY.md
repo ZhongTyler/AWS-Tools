@@ -1,6 +1,6 @@
 # Report prompt history and offline verification
 
-Report identity includes the exact prompt. Known snapshots are immutable in report_document.EDITORS: 1.0.0 is the original report editor, 1.1.0 adds explicit literal-quote preservation. The current default prompt bytes are unchanged by this compatibility repair. Prompt changes require a new snapshot and consumer compatibility verification; do not hot-edit a registered prompt during an active batch.
+Report identity includes the exact prompt. Known snapshots are immutable in report_document.EDITORS: 1.0.0 is the original report editor, 1.1.0 adds explicit literal-quote preservation. 1.2.0 adds the compact response policy. 1.3.0 includes nested directory titles, 1.4.0 adds active editing guidance, and 1.5.0 checks reader understanding while preserving in-game timing. Prompt changes require a new snapshot and consumer compatibility verification; do not hot-edit a registered prompt during an active batch.
 
 An exported payload records the prepare-time snapshot. A candidate document_key identifies the registered prompt/request used by the native candidate producer. These can differ if an export is later consumed by another executor version. A reconstruction matching a key is identity evidence; it is not an independent capture of the actual HTTP body. Keep that capture unknown when absent. Never relabel a prepare payload as a different actually sent payload.
 
@@ -16,7 +16,7 @@ python -X utf8 -B run.py check game-research --request <original-request.json> -
 
 Use --payload here only when it belongs to that candidate identity. For an old export and a candidate with a different known prompt, validate the export against its own host document through the API below, then check the candidate separately; the CLI intentionally rejects claiming the old payload belongs to the new candidate.
 
-New candidate generation may explicitly select --editor-version 1.0.0, 1.1.0 or 1.2.0. Existing requests need no field changes. This option does not authorize a call or replay an old call. Historical checking never starts transport. Current new generation defaults to registered 1.2.0; 1.0.0 and 1.1.0 remain immutable known snapshots. This repair does not schedule, retry, upgrade a live mode, or consume model quota.
+New candidate generation may explicitly select any registered snapshot via --editor-version. Existing requests need no field changes. This option does not authorize a call or replay an old call. Historical checking never starts transport. Current new generation defaults to registered 1.5.0; versions 1.0.0 through 1.4.0 remain immutable known snapshots. This repair does not schedule, retry, upgrade a live mode, or consume model quota.
 
 ## Consumer API
 
@@ -46,4 +46,4 @@ A consumer must adopt these calls explicitly. An old adapter that recomputes an 
 
 ## Saved response reassessment and prompt 1.2.0
 
-See [REASSESSMENT.md](REASSESSMENT.md) for the distinct `live_response_reassessment` mode, complete saved-evidence binding and source-bound literal guard. This never changes a parent live partial or issues a new model call. New prompt 1.2.0 makes occurrence preservation and JSON escaping explicit; exact noops in compact `items` are classified as retained only under that new response policy. Unknown/missing/duplicate assignments remain invalid.
+See [REASSESSMENT.md](REASSESSMENT.md) for the distinct `live_response_reassessment` mode, complete saved-evidence binding and source-bound literal guard. This never changes a parent live partial or issues a new model call. New prompt 1.2.0 makes occurrence preservation and JSON escaping explicit; exact noops in compact `items` are classified as retained only under the registered 1.2.0 through 1.5.0 policies. Unknown/missing/duplicate assignments remain invalid.

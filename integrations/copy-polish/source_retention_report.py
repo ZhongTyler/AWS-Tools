@@ -36,8 +36,8 @@ def build(api, workflow, paths):
     decisions = api.index_by_id(plan['decisions'])
     need(decisions.keys() == failed.keys(), 'all_and_only_failed_slots_need_explicit_decisions')
     slots = {str(i):item for i,item in enumerate(items,1)}
-    version = api.resolve_report_editor(request, document)[1]
-    returned = api.response_items(diagnostic['visible_text'],report_slots=slots,allow_noop_edits=version=='1.2.0')
+    version = api.validate_report_response_policy(request, original)
+    returned = api.response_items(diagnostic['visible_text'],report_slots=slots,allow_noop_edits=version in api.report.EXACT_NOOP_EDITORS)
     need(len(returned)==len(slots) and len({r['id'] for r in returned})==len(slots)
          and {r['id'] for r in returned}==slots.keys(), 'complete_saved_slot_coverage_required')
     by_id = {slots[row['id']]['id']:row for row in returned}
