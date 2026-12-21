@@ -5,10 +5,10 @@
     ".module/module_docs.py": "b0d9cf2aaba187d14be679de61f16c3dfc9c8346ff4739d176fa58983ab7ae65",
     ".module/module_manager.py": "bfa0d8c7ea6efda126b7a8c656409875994b4bd1256e6d90f5d75652a9aca2b0",
     "AGENTS.md": "7794bfd8100b90f2d8bee57ccb4f7774335c8cd57ff7a5330c8148cd871bfe7d",
-    "LICENSE": "833d6fe27647cc75fef801dbe3a192ef4230447d878a69bfce70b80f7e9f518a",
-    "LICENSE-NOTICE.md": "a8b81a09bf1677f4f55be3f39a504012e28ebfd11457861ac8422a04f5ee12c7",
-    "README.en.md": "a16eddc11fee01f8a27a44ba6b35178fbbc6e8366c84d3fee77b6994c08e2354",
-    "README.md": "924b92a50cd9d75df9328b1fb245e6bff3fbaec18ec765ba852206b5fc834e07",
+    "LICENSE": "29c36e08f52518c71aaf7d258c7223e173f9d3de02eda79bf22b0c0b6678ae36",
+    "LICENSE-NOTICE.md": "7b4d4dc4b91f9de4334ab31ab57788afe6cc38473fd30496ebaf14d2c33e8b8a",
+    "README.en.md": "319217fd42ae046d3a66139ebdc78a0688152aa212fbe4c7719fa701297f2292",
+    "README.md": "595e52c35143b776789dd6c4a9ee8ebc94c60fc6c3c1ad801fd059b3520caf65",
     "_release.json": "79f0e1166aa21f661d11bca1d5ba1c62fa0008d78fbd7a40025e738486671f13",
     "docs/decision-model-policy.md": "ebee1f65e4db11fc44946ec6ecdb1a5844922a5b5d1ed9bedf036e7a891829a8",
     "docs/local-image-validation.md": "77b63169c6a7ef137115eba0d19d0372ca281ae1477961d7ce532814a90307dc",
@@ -407,8 +407,8 @@
     "integrations/sprite-diagnostics/vendor/dist/upload-cache.js": "2f58f200d4ce90c598bcb0987e60080d30f229a57047acfb8fc3767082fb71fa",
     "integrations/sprite-diagnostics/vendor/dist/workspace.js": "0f80e86e675b0fbed48140aedbc02ba5699911ef958ff65361858d43ed36621e",
     "integrations/sprite-diagnostics/vendor/package.json": "e9c39c6de8e623107f0242d8ec5abb85714f792ab5128df80216911065e66f76",
-    "module.json": "075e3d62bf8243e7246af0132af2d4fceeddb975a470ddb51e21a44e320d003e",
-    "portable-profile.json": "1db5f86c7760b437bf588fa0ff9d992450bb1318d04bf0e4f6c246023e54f816",
+    "module.json": "275f24eb26ef68b57ec94c9221efea54d72323234046307b0d4172297ef8e861",
+    "portable-profile.json": "fa6edf52e05583a19f0a36a95f8743f02efc4fc6f00b21e6df8ddb7653853d7d",
     "prepare_home.py": "c292df81660af22ff51c63e678dede6b1b62250ed244568cc9bb5bc037eb80c9",
     "registry.json": "c115ed1d85b718c52dccaf0a83595ed9ba75f0e357f405d9aa5e14c5e93419a1",
     "seal_portable.py": "d39e2f04cf8d045762e68fdd9fac1b29f8a2cb3ac9ac2ae79d3fc5f485652b2e",
@@ -418,5 +418,5 @@
   },
   "id": "tools",
   "schema_version": 1,
-  "version": "2.4.0"
+  "version": "2.4.1"
 }

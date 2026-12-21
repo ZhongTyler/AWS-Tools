@@ -1,5 +1,7 @@
 # Workspace Tools
 
+ZhongTyler 的原创内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。第 2 条排除 Anthropic 等指定主体。独立用户为自身目的使用时可自行选择工具。第三方内容保留各自许可，旧版本按随附许可使用。
+
 [2.4.0 · 文案编辑的目录检查与恢复](docs/release-2.4.0.md)
 
 

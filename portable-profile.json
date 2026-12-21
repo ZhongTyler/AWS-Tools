@@ -3,9 +3,9 @@
   "mode": "optional_external_tools_home",
   "files": {
     "AGENTS.md": "7794bfd8100b90f2d8bee57ccb4f7774335c8cd57ff7a5330c8148cd871bfe7d",
-    "LICENSE": "833d6fe27647cc75fef801dbe3a192ef4230447d878a69bfce70b80f7e9f518a",
-    "LICENSE-NOTICE.md": "a8b81a09bf1677f4f55be3f39a504012e28ebfd11457861ac8422a04f5ee12c7",
-    "README.md": "924b92a50cd9d75df9328b1fb245e6bff3fbaec18ec765ba852206b5fc834e07",
+    "LICENSE": "29c36e08f52518c71aaf7d258c7223e173f9d3de02eda79bf22b0c0b6678ae36",
+    "LICENSE-NOTICE.md": "7b4d4dc4b91f9de4334ab31ab57788afe6cc38473fd30496ebaf14d2c33e8b8a",
+    "README.md": "595e52c35143b776789dd6c4a9ee8ebc94c60fc6c3c1ad801fd059b3520caf65",
     "docs/decision-model-policy.md": "ebee1f65e4db11fc44946ec6ecdb1a5844922a5b5d1ed9bedf036e7a891829a8",
     "docs/local-image-validation.md": "77b63169c6a7ef137115eba0d19d0372ca281ae1477961d7ce532814a90307dc",
     "docs/packaging-integrity.md": "cfe0370e5ce9555230ad0e17574365a7ac3d7c96c546fcf9f642b0336c6dbb14",
