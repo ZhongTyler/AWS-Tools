@@ -2,6 +2,8 @@
 
 ZhongTyler 的原创内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。第 2 条排除 Anthropic 等指定主体。独立用户为自身目的使用时可自行选择工具。第三方内容保留各自许可，旧版本按随附许可使用。
 
+[2.5.0 · 按工作流查工具与离线核对 GLB 动画时间](docs/release-2.5.0.md)
+
 [2.4.0 · 文案编辑的目录检查与恢复](docs/release-2.4.0.md)
 
 
@@ -49,6 +51,7 @@ Python 3.10+ 可读取目录和做源文件巡检。Windows 本地模型安装�
 
 ```text
 python toolbox.py list
+python toolbox.py list --workflow game-development --tool glb-inspect
 python toolbox.py request --workflow research --tool decisions --action classify
 python toolbox.py health --integrity
 python prepare_home.py --home <external-versioned-tools-home>
@@ -58,6 +61,7 @@ python prepare_home.py --home <external-versioned-tools-home>
 
 | 入口 | 适用情况 |
 |---|---|
+| glb-inspect | 在游戏开发中读取本地 GLB 的动画起止秒数和跨度。见[离线检查与限制](integrations/glb-inspect/README.md) |
 | anatomy | 按需用SVG/HTML解释概念、结构与过程；固定MIT源码，显式包外恢复，不自动制片。见[Anatomy](integrations/anatomy/README.md) |
 | retrieval | BM25默认的可重建只读检索；混合按需、Knowledge原Query回退、网站接口预留。见[integrations/retrieval](integrations/retrieval/README.md)；不附知识正文或索引 |
 | decisions | Intern 可选批量主题分流；Laya 实验；StartLux 仅非商业研究对照。见 integrations/decision-models/README.md |
@@ -105,7 +109,7 @@ FLUX klein和CPU抠图维护组件随包保存固定版本与显式入口，权�
 
 [2.2.0 Git 范围预检与升级恢复](docs/release-2.2.0.md) · [git-scope](integrations/git-scope/README.md)
 
-当前版本共 **19项工具、17条可选workflow**。新增 [Git范围预检](integrations/git-scope/README.md)、[精灵图离线检查](integrations/sprite-diagnostics/README.md)、[Demo参数与音频配套](integrations/demo-support/README.md)。
+当前版本共 **20 项工具、17 条可选工作流**。新增 [Git范围预检](integrations/git-scope/README.md)、[精灵图离线检查](integrations/sprite-diagnostics/README.md)、[Demo参数与音频配套](integrations/demo-support/README.md)。
 
 ## 2.3.0 文案与客户端维护
 

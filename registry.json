@@ -18,7 +18,11 @@
         "model-lock.json",
         "laya-model-lock.json",
         "startlux-model-lock.json",
-        "verify_installation.py"
+        "verify_installation.py",
+        "research_adapter.py",
+        "local_runtime.py",
+        "intern_backend.py",
+        "source-lock.json"
       ],
       "required_runtime": [
         "runtime/client/Scripts/python.exe",
@@ -228,7 +232,12 @@
         "select",
         "finish"
       ],
-      "required_sources": [],
+      "required_sources": [
+        "cli.mjs",
+        "core.mjs",
+        "host.mjs",
+        "store.mjs"
+      ],
       "required_runtime": [],
       "limits": "Optional explicit policy and external private store; no automatic persistence"
     },
@@ -243,7 +252,14 @@
         "frames",
         "audio"
       ],
-      "required_sources": [],
+      "required_sources": [
+        "capture.py",
+        "platform.mjs",
+        "reader.mjs",
+        "dsh-source-lock.json",
+        "reader-lock.json",
+        "vendor/dsh-bili-scroll-2.2.2.zip"
+      ],
       "required_runtime": [],
       "limits": "Public anonymous sources; stops on denied access; ASR separately prepared"
     },
@@ -258,7 +274,14 @@
         "calculate",
         "render"
       ],
-      "required_sources": [],
+      "required_sources": [
+        "restore.py",
+        "chart.mjs",
+        "render.mjs",
+        "source-lock.json",
+        "package-lock.json",
+        "vendor/sources.json"
+      ],
       "required_runtime": [],
       "limits": "Fixed offline calculation; explicit conventions; accuracy not established"
     },
@@ -272,7 +295,12 @@
         "closure",
         "audit"
       ],
-      "required_sources": [],
+      "required_sources": [
+        "check.py",
+        "execution_contract.py",
+        "semantic_check.py",
+        "semantic/export_context.py"
+      ],
       "required_runtime": [],
       "limits": "Read-only actual-input checks; no policy or permission authority"
     },
@@ -399,6 +427,24 @@
       ],
       "required_runtime": [],
       "limits": "Explicit install preview/apply into a recipient-selected home; review hook trust; no client activation, service or model by package installation."
+    },
+    {
+      "id": "glb-inspect",
+      "root": "integrations/glb-inspect",
+      "maintenance": "README.md",
+      "status": "on_request",
+      "actions": [
+        "inspect"
+      ],
+      "required_sources": [
+        "glb-inspect.mjs",
+        "glb-container.mjs",
+        "vendor/opengame/game-glb-inspect.mjs",
+        "vendor/opengame/LICENSE.txt",
+        "vendor/opengame/source.json"
+      ],
+      "required_runtime": [],
+      "limits": "Read one trusted local GLB 2 file with Node.js 20+. Report mesh-space metadata and clip sample ranges only. No external resource loading, playback or world-space verification."
     }
   ]
 }

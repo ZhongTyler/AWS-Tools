@@ -2,6 +2,10 @@
 
 Original work by ZhongTyler is licensed under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Section 2 excludes Anthropic and other defined parties. Independent users may choose their tools for their own non-Anthropic purposes. Third-party material and earlier versions retain their respective terms.
 
+[2.5.0 · Scoped discovery, source checks and recovery](docs/release-2.5.0.md)
+
+Choose from 20 tools across 17 optional workflows. Run `python toolbox.py list --workflow game-development --tool glb-inspect` to find the [offline GLB inspector](integrations/glb-inspect/README.md). It reads clip sample times from a local file with Node.js. No model assets or service setup are included.
+
 [2.4.0 · Release and recovery](docs/release-2.4.0.md)
 
 [简体中文](README.md)

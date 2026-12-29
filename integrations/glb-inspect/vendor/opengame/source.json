@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/nexu-io/opengame",
+  "revision": "ef231c783e3b83aed69bf6d8d53380eeea06de45",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "scripts/game-glb-inspect.mjs",
+      "file": "game-glb-inspect.mjs",
+      "git_blob": "d4d143fa4e24a0483ba2437b1b6f892857724fc4",
+      "sha256": "4fe758437a559e92178cebff4ea42d57ba7473f27b98b3b641936364cea73f84"
+    }
+  ],
+  "license_file": "LICENSE.txt",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+}

@@ -4,8 +4,8 @@
   "files": {
     "AGENTS.md": "7794bfd8100b90f2d8bee57ccb4f7774335c8cd57ff7a5330c8148cd871bfe7d",
     "LICENSE": "29c36e08f52518c71aaf7d258c7223e173f9d3de02eda79bf22b0c0b6678ae36",
-    "LICENSE-NOTICE.md": "7b4d4dc4b91f9de4334ab31ab57788afe6cc38473fd30496ebaf14d2c33e8b8a",
-    "README.md": "595e52c35143b776789dd6c4a9ee8ebc94c60fc6c3c1ad801fd059b3520caf65",
+    "LICENSE-NOTICE.md": "407ed715928c8635d1ca16373b958cb6c2768e6d7fc6c41cc05cfed48f21978f",
+    "README.md": "304e67fafa3725281fa9e612a8dda4ff351d6f2a81a31973323691c9ea49eacd",
     "docs/decision-model-policy.md": "ebee1f65e4db11fc44946ec6ecdb1a5844922a5b5d1ed9bedf036e7a891829a8",
     "docs/local-image-validation.md": "77b63169c6a7ef137115eba0d19d0372ca281ae1477961d7ce532814a90307dc",
     "docs/packaging-integrity.md": "cfe0370e5ce9555230ad0e17574365a7ac3d7c96c546fcf9f642b0336c6dbb14",
@@ -13,6 +13,7 @@
     "docs/release-2.2.0.md": "549d6d9f72a6793989b3908034e65ab788dffdce808fbfaaf82990325f51657d",
     "docs/release-2.3.0.md": "f1565db61810d117196d190acc0d8b4728cb8cf92a10689d11e9bf69ad0829fc",
     "docs/release-2.4.0.md": "b63fbe162ddc9752bc6db48661c3852202b55440f74d5f06435d1af84ab73dbc",
+    "docs/release-2.5.0.md": "9a4b463c6c707a50d3561cabb5cf39b1468a2ba8b3a246458657213dbe360028",
     "docs/source-review-2.2.0.json": "cd7ccddcb2fea48365bbc201bcd9a70199749515468ff88880c3583e5f54c90c",
     "docs/source-review-2.3.0.json": "3c64c6c10a83e525cb4ad616045987bde2913157f6fdc155592d3ac339eddb8d",
     "docs/source-review.json": "f5ed6fb5a990ba66081f6c2a6459aa526029e64d03dd981cb93b5d1ad7033a2c",
@@ -166,6 +167,13 @@
     "integrations/git-scope/review_helper.py": "bbd101c27f3298b4148d060704c748d00f975c454b75dc1a483f7cf2f6b7861e",
     "integrations/git-scope/source-lock.json": "96ea64010f7d77be4000526620cc8efe5a3cf18b993df2bfa4714ecee81d5d22",
     "integrations/git-scope/test_contract.py": "66700d4d8049209c3a7c33cd30c1f88aa330076a2df6ec33383003526294c053",
+    "integrations/glb-inspect/README.md": "5b67f11f6d3bc3f5102aabc9b73526d61898a38feffa63ca28c4c869e2150c67",
+    "integrations/glb-inspect/glb-container.mjs": "e88160e4eb7b09cf91f8387194758dcb6accf0859d22f2f98361c7f2e5f27df3",
+    "integrations/glb-inspect/glb-inspect.mjs": "bb81c4ce0e2fc6d4aa0c96282c71d3a7b92d866426d4ca108fc1c688797bde5e",
+    "integrations/glb-inspect/test-glb-inspect.mjs": "46b787514bff3ac8ec15f5a49f71b3a80350ff8d35a2f971d8d2128b3aff44ac",
+    "integrations/glb-inspect/vendor/opengame/LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "integrations/glb-inspect/vendor/opengame/game-glb-inspect.mjs": "4fe758437a559e92178cebff4ea42d57ba7473f27b98b3b641936364cea73f84",
+    "integrations/glb-inspect/vendor/opengame/source.json": "38371f1b6430d2bc2c6e43df5f19edf96529a755a31b63f15328041eb8e8e831",
     "integrations/image-composite/README.md": "1f394441ef3ed07ac0c7da58dcd82e696cad12b23652e1505f7da8b5cf6396bd",
     "integrations/image-composite/composite.py": "9b1ff8bf4e2023c9d39b1e57038caf088ee465380448725e2a5f9205f4c32290",
     "integrations/image-extension-suite/README.md": "952b6d377901ee5773c5db91ff347a2979376dc2b52ff9882eadc9e86bb63669",
@@ -403,10 +411,11 @@
     "integrations/sprite-diagnostics/vendor/dist/workspace.js": "0f80e86e675b0fbed48140aedbc02ba5699911ef958ff65361858d43ed36621e",
     "integrations/sprite-diagnostics/vendor/package.json": "e9c39c6de8e623107f0242d8ec5abb85714f792ab5128df80216911065e66f76",
     "prepare_home.py": "c292df81660af22ff51c63e678dede6b1b62250ed244568cc9bb5bc037eb80c9",
-    "registry.json": "c115ed1d85b718c52dccaf0a83595ed9ba75f0e357f405d9aa5e14c5e93419a1",
+    "registry.json": "f53fedb2ba118d6b12fc6886b46a2d551375a181a9270a0e72b2892a35e0f423",
     "seal_portable.py": "d39e2f04cf8d045762e68fdd9fac1b29f8a2cb3ac9ac2ae79d3fc5f485652b2e",
     "sources.json": "04246f4fd80ebaf0b408f36670a5d22d7b5db8b8f7f42fac981910d50bed8a0e",
-    "toolbox.py": "2647fb61dae7d1e53bdce56c7788886e2c35c46775799b6b9f71fdd02200e2b1",
-    "workflows.json": "0cb940f4f6f3a0f87465ba71a43d978e0d0ac180a964b4e3705f1a7b627e10a7"
+    "tests/test_workflow_sources.py": "d6bfab0063c8b17b4e325413804b6e2e72b9a17cb33083b91aa78470bd2a1af6",
+    "toolbox.py": "ce4a933beec58eb354203306b7ecb3877b9791138f0b95668751d5e1bc2808f6",
+    "workflows.json": "8a7ab85821aac33cafe3bc352a423dfa9f457d026a57bc0a6648b78c8afadd35"
   }
 }

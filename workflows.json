@@ -67,7 +67,8 @@
         "media",
         "flux-klein",
         "cutout",
-        "copy-polish"
+        "copy-polish",
+        "glb-inspect"
       ],
       "default_path": "Host contracts; no automatic priority or project decisions"
     },

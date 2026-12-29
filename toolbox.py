@@ -55,13 +55,36 @@ def catalog(base=BASE):
         entry=(base/row['entry']).resolve()
         if not entry.is_relative_to(base.parent.resolve()):raise ValueError('Workflow entry escapes workspace')
         flows[row['id']]=row
+    for name,tool in tools.items():
+        if 'workflow_actions' not in tool:continue
+        scopes=tool['workflow_actions']
+        consumers={key for key,flow in flows.items() if name in flow['tools']}
+        if not isinstance(scopes,dict) or set(scopes)!=consumers:
+            raise ValueError('Workflow actions must cover exactly the registered consumers: '+name)
+        for actions in scopes.values():
+            if (not isinstance(actions,list) or not actions or not all(isinstance(a,str) for a in actions)
+                    or len(set(actions))!=len(actions) or not set(actions)<=set(tool['actions'])):
+                raise ValueError('Invalid workflow actions: '+name)
+        if set(tool['actions'])!={a for actions in scopes.values() for a in actions}:
+            raise ValueError('Unreachable workflow action: '+name)
     return tools,flows
+
+def actions_for(workflow,tool,tools,flows):
+    """Return the permitted subset, never the tool-wide union for a scoped query."""
+    if workflow not in flows or tool not in flows[workflow]['tools']:raise ValueError('Tool is not registered for this workflow')
+    row=tools[tool]
+    return row['workflow_actions'][workflow] if 'workflow_actions' in row else row['actions']
 
 def plan(workflow,tool,action,base=BASE):
     tools,flows=catalog(base)
-    if workflow not in flows or tool not in flows[workflow]['tools']:raise ValueError('Tool is not registered for this workflow')
+    return planned(workflow,tool,action,base,tools,flows)
+
+def planned(workflow,tool,action,base,tools,flows):
+    """One invocation shares one validated registry snapshot; no cross-call cache."""
+    allowed=actions_for(workflow,tool,tools,flows)
     row=tools[tool]
     if action not in row['actions']:raise ValueError('Unknown tool action')
+    if action not in allowed:raise ValueError('Tool action is not registered for this workflow')
     return {'workflow':workflow,'tool':tool,'action':action,'stage':flows[workflow]['stage'],
             'maintenance':str(contained(base,row['root'])/row['maintenance']),
             'limits':row['limits'],'authorization':'Current task authorization remains required; registry is not permission',
@@ -186,11 +209,25 @@ def health(workflow=None,integrity=False,base=BASE):
     return {'schema_version':1,'kind':'workspace_tool_health','checked_unix':time.time(),'workflow':workflow,'status':'error' if any(r['status']=='error' for r in checks) else 'pass','checks':checks,'elapsed_seconds':round(time.perf_counter()-started,3),'model_loaded_by_check':False,'external_sources_queried':False,'configuration_modified':False,'quality_or_adoption_verified':False}
 
 def launch(workflow,tool,action,args,base=BASE):
-    chosen=plan(workflow,tool,action,base);folder=base/catalog(base)[0][tool]['root']
+    tools,flows=catalog(base)
+    chosen=planned(workflow,tool,action,base,tools,flows)
+    folder=base/tools[tool]['root']
     if action=='guide':return chosen
     if (base/'portable-profile.json').is_file() and not (base/'.tools-home.json').is_file():
         raise ValueError('Prepare an external tools home first; managed package files never own installed runtime')
-    if tool=='git-scope':
+    if tool=='glb-inspect':
+        if action!='inspect' or len(args)!=2 or args[0]!='--model':
+            raise ValueError('Expected --model <local-file.glb>')
+        raw=args[1]
+        if raw.startswith(('\\\\','//')) or '://' in raw:
+            raise ValueError('Expected a local GLB file')
+        model=Path(raw).resolve()
+        if model.as_posix().startswith('//') or model.suffix.lower()!='.glb' or not model.is_file():
+            raise ValueError('Expected a local GLB file')
+        node=shutil.which('node')
+        if not node:raise ValueError('Node unavailable')
+        cmd=[node,str(folder/'glb-inspect.mjs'),str(model)]
+    elif tool=='git-scope':
         cmd=[sys.executable,'-X','utf8','-B',str(folder/'review_helper.py'),*args]
     elif tool=='sprite-diagnostics':
         cmd=[sys.executable,'-X','utf8','-B',str(folder/'run.py'),action,*args]
@@ -251,7 +288,10 @@ def launch(workflow,tool,action,args,base=BASE):
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
-    sub.add_parser('list');sub.add_parser('skills')
+    listing=sub.add_parser('list')
+    listing.add_argument('--workflow')
+    listing.add_argument('--tool')
+    sub.add_parser('skills')
     h=sub.add_parser('health');h.add_argument('--workflow');h.add_argument('--integrity',action='store_true')
     for name in ('request','run'):
         p=sub.add_parser(name);p.add_argument('--workflow',required=True);p.add_argument('--tool',required=True);p.add_argument('--action',required=True)
@@ -259,7 +299,18 @@ def main(argv=None):
     if extra and extra[0]=='--':extra=extra[1:]
     try:
         if args.command!='run' and extra:raise ValueError('Unexpected arguments')
-        if args.command=='list':t,f=catalog();result={'tools':list(t.values()),'workflows':list(f.values())}
+        if args.command=='list':
+            t,f=catalog()
+            if args.workflow is not None:
+                if args.workflow not in f:raise ValueError('Unknown workflow')
+                f={args.workflow:f[args.workflow]}
+                t={k:{**t[k],'actions':actions_for(args.workflow,k,t,f)} for k in f[args.workflow]['tools']}
+                for row in t.values():row.pop('workflow_actions',None)
+            if args.tool is not None:
+                if args.tool not in t:raise ValueError('Tool outside selected scope')
+                t={args.tool:t[args.tool]}
+                f={k:v for k,v in f.items() if args.tool in v['tools']}
+            result={'tools':list(t.values()),'workflows':[{**v,'tools':[k for k in v['tools'] if k in t]} for v in f.values()]}
         elif args.command=='skills':result=skills()
         elif args.command=='health':result=health(args.workflow,args.integrity)
         elif args.command=='request':result=plan(args.workflow,args.tool,args.action)
